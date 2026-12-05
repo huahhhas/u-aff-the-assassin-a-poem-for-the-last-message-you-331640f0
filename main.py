@@ -1,43 +1,35 @@
 #!/usr/bin/env python3
-"""Write one original poem to entry.txt.
+"""Write one original poem to /output/entry.txt.
 
-Deterministic, stdlib only, no network, no file reads.
-Output path: $MAKEFUN_OUTPUT_DIR/entry.txt, falling back to /output/entry.txt.
+A poem about a letter never mailed, kept folded in a coat pocket
+through the seasons. Standard library only, deterministic, no network.
 """
 
 import os
 
-POEM = """2 a.m. The screen is the only light in the room,
-and the cursor blinks where your name was.
+POEM = """The letter lives in the left pocket of my winter coat.
+I wrote it in November, on lined paper torn from a notebook,
+folded it three times, and never bought the stamp.
 
-I typed it all out once — I'm sorry, I miss you,
-every word I rehearsed in the shower, and watched
-the bubble rise and fall, rise, fall,
-like something breathing underwater.
+All winter it rode with me — to the corner shop, to work,
+to the postbox on Marlowe Street that I pass every morning
+and never once stop at. My hand knows the weight of it
+the way it knows a phone, a key, a loose coin.
 
-My thumb hovered over send till the screen went dark.
-I woke it. Backspace. Backspace.
-Letter by letter, until not even
-the first letter of your name was left.
+Spring came and the coat went to the back of the closet.
+The letter stayed. The paper went soft at the creases.
+The cheap blue ink went a little pale in the dark.
 
-The phone saved it anyway. It always does.
-Somewhere in a folder I will never open,
-a ghost of a sentence waits, patient as dust,
-for a morning that never comes.
+Yesterday I tried the coat on again, and there it was —
+the envelope, thinner now, the address in my handwriting
+for a house that has new curtains, a new name on the door.
+I held it a moment longer than I needed to.
 
-I still open the thread to look
-at the last thing you said, the way you look
-at a house I used to live in — from the street,
-hands in pockets, not knocking, not leaving.
-
-Tonight I will type it again, watch it glow,
-and let it go unsent — a small white flare
-rising unseen, burning itself out
-somewhere above the roof.
+Then I put it back, and buttoned the coat.
 """
 
 
-def main():
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
